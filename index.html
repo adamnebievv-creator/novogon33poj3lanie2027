@@ -15,15 +15,19 @@
       linear-gradient(145deg, #80b5de 0%, #386d9e 50%, #102d58 100%);
     font-family: Georgia, 'Times New Roman', serif;
   }
-  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  main { position: fixed; inset: 0; display: grid; place-items: center; }
-  .swing { width: min(66vmin, 46dvh, 82vw, 21rem); aspect-ratio: 1; position: relative;
+  #snow { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .swing { /* Explicit square dimensions also work without min(), dvh or aspect-ratio. */
+    width: 66vmin; height: 66vmin; max-width: 21rem; max-height: 21rem;
+    width: min(66vmin, 46vh, 82vw, 21rem); height: min(66vmin, 46vh, 82vw, 21rem);
+    width: min(66vmin, 46dvh, 82vw, 21rem); height: min(66vmin, 46dvh, 82vw, 21rem);
+    flex: 0 0 auto; position: relative;
     transform-origin: 50% -22%; animation: sway 5.5s ease-in-out infinite; }
   .shaker { width: 100%; height: 100%; transform-origin: 50% -22%; }
   .shaker.shaking { animation: shake .48s ease-in-out; }
   .ornament {
     display: block; position: relative; width: 100%; height: 100%; padding: 0;
-    border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    border: 0; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
     transform-origin: 50% 50%; transition: transform .35s cubic-bezier(.2,.7,.3,1), filter .35s;
     touch-action: manipulation; border-radius: 50%;
   }
@@ -31,18 +35,18 @@
   @media (hover: hover) { .ornament:hover { transform: scale(1.055); filter: brightness(1.06); } }
   .ornament:active { transform: scale(.98); }
   .loop { position: absolute; width: 15%; height: 18%; left: 42.5%; top: -26%;
-    border: clamp(3px, .95vw, 6px) solid #e4b95d; border-radius: 50% 50% 43% 43%;
+    border: 4px solid #e4b95d; border: clamp(3px, .95vw, 6px) solid #e4b95d; border-radius: 50% 50% 43% 43%;
     box-shadow: inset 1px 1px 3px #fff0bb, 1px 2px 3px #543318; }
   .cap { position: absolute; z-index: 2; top: -9%; left: 37%; width: 26%; height: 13%;
     border-radius: 14% 14% 22% 22% / 27% 27% 25% 25%;
     background: repeating-linear-gradient(90deg, #0000 0 9%, #fff1a75e 10% 13%, #70410d66 14% 18%),
       linear-gradient(90deg, #8b5013, #e6b652 20%, #fff0a7 39%, #b87920 70%, #e8b94f 88%, #785015);
     box-shadow: inset 0 3px 2px #ffecad, inset 0 -4px 5px #72400e90, 0 3px 5px #400a0b70; }
-  .globe { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
-    background: radial-gradient(ellipse at 34% 25%, #ff918a 0%, #f84340 16%, #df121f 37%, #a90018 67%, #520011 87%, #35000d 100%);
+  .globe { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background-color: #b9001b; background-image: radial-gradient(ellipse at 34% 25%, #ff918a 0%, #f84340 16%, #df121f 37%, #a90018 67%, #520011 87%, #35000d 100%);
     box-shadow: inset -11px -16px 28px #3a001c88, inset 2px 3px 9px #ffb7a988,
       0 18px 45px #0b234c65, 0 0 45px #ffb5a62b; }
-  .globe::before { content: ''; position: absolute; inset: 0; border-radius: inherit;
+  .globe::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; border-radius: inherit;
     background: radial-gradient(ellipse at 33% 22%, #fff8edec 0%, #fff2dfb0 3%, #ffdad16b 8%, #ffbfaf00 22%),
       radial-gradient(ellipse at 80% 77%, #ffb1964a 0%, transparent 30%),
       radial-gradient(ellipse at 50% 103%, #ff8d6970 0%, transparent 40%); }
@@ -60,11 +64,15 @@
   @keyframes shake { 0%,100% { transform: rotate(0); } 18% { transform: rotate(-9deg); } 38% { transform: rotate(8deg); } 57% { transform: rotate(-5deg); } 78% { transform: rotate(3deg); } }
   main { transition: opacity .25s ease; }
   body.fortune-open main { opacity: 0; pointer-events: none; }
-  dialog { position: fixed; inset: 0; margin: auto; width: min(88vw, 30rem); max-width: calc(100% - 2rem); max-height: 88dvh; overflow: auto; overscroll-behavior: contain;
-    border: 1px solid #f0cf83; border-radius: 22px; padding: clamp(2.6rem, 9vmin, 3rem) clamp(1rem, 5vw, 2rem) clamp(1.25rem, 6vmin, 2.4rem); text-align: center;
+  dialog { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; margin: auto; width: 88vw; max-width: 30rem; width: min(88vw, 30rem); max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain;
+    border: 1px solid #f0cf83; border-radius: 22px; padding: 2.6rem 1rem 1.5rem; padding: clamp(2.6rem, 9vmin, 3rem) clamp(1rem, 5vw, 2rem) clamp(1.25rem, 6vmin, 2.4rem); text-align: center;
     color: #fff7e6; background: linear-gradient(145deg, #25496bee, #102948f5);
     box-shadow: 0 0 0 5px #f0cf8317, 0 22px 75px #08182e99, inset 0 0 35px #c8e6ff0b;
     backdrop-filter: blur(16px); }
+  dialog:not([open]) { display: none; }
+  /* Fallback for older Safari / in-app browsers without native HTMLDialogElement. */
+  body.legacy-dialog.fortune-open::before { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(6,27,56,.55); z-index: 20; }
+  body.legacy-dialog dialog[open] { display: block; z-index: 21; top: 50%; bottom: auto; left: 50%; right: auto; margin: 0; transform: translate(-50%, -50%); animation: fade .4s ease both; }
   dialog[open] { animation: reveal .45s cubic-bezier(.2,.75,.25,1) both; }
   dialog::backdrop { background: #061b3870; backdrop-filter: blur(4px); animation: fade .4s ease both; }
   .close { position: absolute; right: 9px; top: 9px; width: 44px; height: 44px; border: 0;
@@ -74,7 +82,7 @@
   .close:focus-visible { outline: 2px solid #f5d78c; }
   .star { font-size: 34px; color: #f4d18b; line-height: 1; text-shadow: 0 0 20px #ffde8d65; }
   h1 { margin: 19px 0 20px; font: 400 11px/1.5 Arial,sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #f2d79b; }
-  #prediction { margin: 0; font-size: clamp(1.125rem, 5.4vmin, 1.875rem); line-height: 1.45; overflow-wrap: anywhere; text-wrap: pretty; }
+  #prediction { margin: 0; font-size: 1.25rem; font-size: clamp(1.125rem, 5.4vmin, 1.875rem); line-height: 1.45; overflow-wrap: anywhere; text-wrap: pretty; }
   .rule { height: 1px; width: 66px; margin: 27px auto 0; background: linear-gradient(90deg, transparent, #e9c775, transparent); }
   @keyframes reveal { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -158,6 +166,26 @@
   const ball = document.getElementById('ball'), shaker = document.getElementById('shaker');
   const dialog = document.getElementById('fortune'), prediction = document.getElementById('prediction');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const nativeDialog = typeof dialog.showModal === 'function' && typeof dialog.close === 'function';
+  if (!nativeDialog) {
+    document.body.classList.add('legacy-dialog');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+  }
+  function isDialogOpen() { return dialog.hasAttribute('open'); }
+  function showFortune() {
+    if (nativeDialog) dialog.showModal();
+    else { dialog.setAttribute('open', ''); document.getElementById('close').focus(); }
+  }
+  function finishClose() { document.body.classList.remove('fortune-open'); ball.focus(); }
+  function hideFortune() {
+    if (nativeDialog) dialog.close();
+    else { dialog.removeAttribute('open'); finishClose(); }
+  }
+  if (!nativeDialog) {
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isDialogOpen()) hideFortune(); });
+    document.addEventListener('click', function(e) { if (isDialogOpen() && !dialog.contains(e.target)) hideFortune(); });
+  }
   // Static hosting: no API, no shared server state.
   const gifts = [43, 15, 38, 40, 10, 18, 23, 47, 20, 24, 7, 41, 26, 35, 2, 25, 46, 29, 17, 30, 37, 0, 13, 21, 28, 34, 33, 11, 22, 3, 27, 39, 42, 1, 8, 44, 19, 5, 36, 9, 4, 45, 31, 32, 16, 12, 48, 6, 14];
   const match = /^#gift=([1-9]|[1-4][0-9])$/.exec(location.hash);
@@ -182,7 +210,7 @@
     return predictions[chosen];
   }
   ball.addEventListener('click', async () => {
-    if (busy || dialog.open) return;
+    if (busy || isDialogOpen()) return;
     busy = true;
     shaker.classList.add('shaking');
     const motionEnd = new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : 480));
@@ -191,18 +219,18 @@
     await motionEnd;
     shaker.classList.remove('shaking');
     document.body.classList.add('fortune-open');
-    dialog.showModal();
+    showFortune();
     busy = false;
   });
-  document.getElementById('close').addEventListener('click', () => dialog.close());
+  document.getElementById('close').addEventListener('click', e => { e.stopPropagation(); hideFortune(); });
   let outside = false;
   function isOutside(e) {
     const r = dialog.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   }
   dialog.addEventListener('pointerdown', e => { outside = e.target === dialog && isOutside(e); });
-  dialog.addEventListener('click', e => { if (outside && e.target === dialog && isOutside(e)) dialog.close(); outside = false; });
-  dialog.addEventListener('close', () => { document.body.classList.remove('fortune-open'); ball.focus({preventScroll: true}); });
+  dialog.addEventListener('click', e => { if (nativeDialog && outside && e.target === dialog && isOutside(e)) hideFortune(); outside = false; });
+  dialog.addEventListener('close', finishClose);
 
   const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
   if (!ctx) return;
